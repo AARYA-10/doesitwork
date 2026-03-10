@@ -1,0 +1,53 @@
+{
+  "team_id": "codersss_bad",
+  "timestamp": "20260301_120027",
+  "steps": [
+    {
+      "name": "Extracting zip file",
+      "status": "completed",
+      "message": "Extracted to temp_projects\\codersss_bad_20260301_120027"
+    },
+    {
+      "name": "Checking for docker-compose.yaml",
+      "status": "completed",
+      "message": "Found: temp_projects\\codersss_bad_20260301_120027\\bad_project\\docker-compose.yaml"
+    },
+    {
+      "name": "Starting Docker containers",
+      "status": "completed",
+      "message": "Docker containers started successfully"
+    },
+    {
+      "name": "Waiting for containers to be ready",
+      "status": "completed",
+      "message": "Containers are ready"
+    },
+    {
+      "name": "Running tests",
+      "status": "completed",
+      "message": "Tests: 0/2 passed"
+    },
+    {
+      "name": "Cleaning up",
+      "status": "completed",
+      "message": "Docker containers stopped and removed"
+    }
+  ],
+  "final_score": 50.0,
+  "status": "completed",
+  "test_results": {
+    "passed": 0,
+    "failed": 2,
+    "total": 2,
+    "test_details": [
+      {
+        "name": "Health endpoint responds",
+        "status": "failed"
+      },
+      {
+        "name": "Returns valid JSON",
+        "status": "failed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "team_id": "codersss_good",
+  "timestamp": "20260301_115911",
+  "steps": [
+    {
+      "name": "Extracting zip file",
+      "status": "completed",
+      "message": "Extracted to temp_projects\\codersss_good_20260301_115911"
+    },
+    {
+      "name": "Checking for docker-compose.yaml",
+      "status": "completed",
+      "message": "Found: temp_projects\\codersss_good_20260301_115911\\test_project\\docker-compose.yaml"
+    },
+    {
+      "name": "Starting Docker containers",
+      "status": "completed",
+      "message": "Docker containers started successfully"
+    },
+    {
+      "name": "Waiting for containers to be ready",
+      "status": "completed",
+      "message": "Containers are ready"
+    },
+    {
+      "name": "Running tests",
+      "status": "completed",
+      "message": "Tests: 3/3 passed"
+    },
+    {
+      "name": "Cleaning up",
+      "status": "completed",
+      "message": "Docker containers stopped and removed"
+    }
+  ],
+  "final_score": 100.0,
+  "status": "completed",
+  "test_results": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "test_details": [
+      {
+        "name": "Health endpoint responds",
+        "status": "passed"
+      },
+      {
+        "name": "Returns valid JSON",
+        "status": "passed"
+      },
+      {
+        "name": "Endpoint /add accessible",
+        "status": "passed"
+      }
+    ]
+  }
+}

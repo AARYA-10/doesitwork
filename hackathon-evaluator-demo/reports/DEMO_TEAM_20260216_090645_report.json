@@ -1,0 +1,38 @@
+{
+  "team_id": "DEMO_TEAM",
+  "timestamp": "20260216_090645",
+  "steps": [
+    {
+      "name": "Extracting zip file",
+      "status": "completed",
+      "message": "Extracted to temp_projects\\DEMO_TEAM_20260216_090645"
+    },
+    {
+      "name": "Checking for docker-compose.yaml",
+      "status": "completed",
+      "message": "Found: temp_projects\\DEMO_TEAM_20260216_090645\\sample_project\\docker-compose.yaml"
+    },
+    {
+      "name": "Starting Docker containers",
+      "status": "completed",
+      "message": "Docker containers started successfully"
+    },
+    {
+      "name": "Running tests",
+      "status": "completed",
+      "message": "Tests: 8/10 passed"
+    },
+    {
+      "name": "Cleaning up",
+      "status": "completed",
+      "message": "Docker containers stopped and removed"
+    }
+  ],
+  "final_score": 90.0,
+  "status": "completed",
+  "test_results": {
+    "passed": 8,
+    "failed": 2,
+    "total": 10
+  }
+}

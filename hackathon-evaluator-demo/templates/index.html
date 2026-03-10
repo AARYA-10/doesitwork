@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Evaluator - Does It Work?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .upload-section {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: #f8f9ff;
+            transition: all 0.3s;
+        }
+        
+        .upload-section:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+        
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .file-label:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .file-name {
+            margin-top: 15px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .evaluate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .evaluate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .evaluate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-section {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+        
+        .progress-section.active {
+            display: block;
+        }
+        
+        .progress-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .step {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .step.in-progress {
+            border-left-color: #ffa500;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .step.completed {
+            border-left-color: #4caf50;
+        }
+        
+        .step.failed {
+            border-left-color: #f44336;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .step-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        
+        .step-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-grow: 1;
+        }
+        
+        .step-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .status-in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .step-message {
+            color: #666;
+            margin-left: 45px;
+            margin-top: 5px;
+        }
+        
+        .final-score {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .final-score.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .score-label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .score-value {
+            font-size: 4em;
+            font-weight: bold;
+        }
+        
+        .score-out-of {
+            font-size: 1.5em;
+            opacity: 0.8;
+        }
+
+        /* Report download buttons */
+        .report-actions {
+            display: none;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .report-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .report-btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .report-btn-primary:hover {
+            background: #f0f2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+        }
+
+        .report-btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .report-btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Hackathon Evaluator</h1>
+        <p class="subtitle">Module: Does It Work?</p>
+        
+        <div class="upload-section">
+            <div class="upload-icon">📦</div>
+            <h2>Upload Project Zip File</h2>
+            <p style="color: #666; margin: 20px 0;">
+                Upload your project with docker-compose.yaml
+            </p>
+            
+            <input type="text" id="teamId" placeholder="Enter Team ID (e.g., TEAM_001)" value="DEMO_TEAM">
+            
+            <label for="zipFile" class="file-label">
+                Choose Zip File
+            </label>
+            <input type="file" id="zipFile" accept=".zip">
+            
+            <div class="file-name" id="fileName">No file chosen</div>
+            
+            <button class="evaluate-btn" id="evaluateBtn" onclick="startEvaluation()">
+                Start Evaluation
+            </button>
+        </div>
+        
+        <div class="progress-section" id="progressSection">
+            <h3 class="progress-title">⚙️ Evaluation in Progress...</h3>
+            <div id="stepsContainer"></div>
+        </div>
+        
+        <div class="final-score" id="finalScore">
+            <div class="score-label">Functionality Score</div>
+            <div class="score-value" id="scoreValue">0</div>
+            <div class="score-out-of">/ 100</div>
+            <div class="report-actions" id="reportActions">
+                <button class="report-btn report-btn-primary" onclick="downloadReport()">⬇ Download Report (PDF)</button>
+                <a class="report-btn report-btn-secondary" id="viewReportLink" href="#" target="_blank">👁 View Full Report</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Track report filename from backend
+        let currentReportFilename = null;
+
+        // File selection
+        document.getElementById('zipFile').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || 'No file chosen';
+            document.getElementById('fileName').textContent = fileName;
+        });
+        
+        // Start evaluation
+        async function startEvaluation() {
+            const fileInput = document.getElementById('zipFile');
+            const teamId = document.getElementById('teamId').value;
+            
+            if (!fileInput.files[0]) {
+                alert('Please select a zip file!');
+                return;
+            }
+            
+            if (!teamId) {
+                alert('Please enter a Team ID!');
+                return;
+            }
+            
+            // Disable button
+            const btn = document.getElementById('evaluateBtn');
+            btn.disabled = true;
+            btn.textContent = 'Evaluating...';
+            
+            // Reset report buttons
+            currentReportFilename = null;
+            document.getElementById('reportActions').style.display = 'none';
+            
+            // Show progress section
+            document.getElementById('progressSection').classList.add('active');
+            document.getElementById('stepsContainer').innerHTML = '';
+            document.getElementById('finalScore').classList.remove('show');
+            
+            // Create form data
+            const formData = new FormData();
+            formData.append('zipfile', fileInput.files[0]);
+            formData.append('team_id', teamId);
+            
+            try {
+                // Send to backend
+                const response = await fetch('/evaluate', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    alert('Error: ' + result.error);
+                    return;
+                }
+                
+                // Display results
+                displayResults(result);
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Start Evaluation';
+            }
+        }
+        
+        function displayResults(result) {
+    const container = document.getElementById('stepsContainer');
+    container.innerHTML = '';
+    
+    // ✨ FIX: Update progress title to show completion
+    const progressTitle = document.querySelector('.progress-title');
+    if (progressTitle) {
+        progressTitle.innerHTML = '📊 Evaluation Results';
+        progressTitle.style.color = '#667eea';
+    }
+    
+    // Display each step
+    result.steps.forEach(step => {
+        const stepDiv = document.createElement('div');
+        stepDiv.className = `step ${step.status}`;
+        
+        const icon = step.status === 'completed' ? '✅' : 
+                    step.status === 'failed' ? '❌' : '⏳';
+        
+        stepDiv.innerHTML = `
+            <div class="step-header">
+                <span class="step-icon">${icon}</span>
+                <span class="step-name">${step.name}</span>
+                <span class="step-status status-${step.status}">
+                    ${step.status}
+                </span>
+            </div>
+            ${step.message ? `<div class="step-message">${step.message}</div>` : ''}
+        `;
+        
+        container.appendChild(stepDiv);
+    });
+    
+    // Show test details if available
+    if (result.test_results && result.test_results.test_details) {
+        const testDetailsDiv = document.createElement('div');
+        testDetailsDiv.style.marginTop = '20px';
+        testDetailsDiv.style.padding = '20px';
+        testDetailsDiv.style.background = 'white';
+        testDetailsDiv.style.borderRadius = '10px';
+        
+        let testDetailsHTML = '<h4 style="color: #667eea; margin-bottom: 15px;">📋 Test Details:</h4><ul style="list-style: none; padding: 0;">';
+        
+        result.test_results.test_details.forEach(test => {
+            const testIcon = test.status === 'passed' ? '✅' : '❌';
+            testDetailsHTML += `<li style="padding: 8px 0;"><strong>${testIcon} ${test.name}</strong></li>`;
+        });
+        
+        testDetailsHTML += '</ul>';
+        testDetailsDiv.innerHTML = testDetailsHTML;
+        container.appendChild(testDetailsDiv);
+    }
+    
+    // Show errors if any
+    if (result.errors && result.errors.length > 0) {
+        const errorDiv = document.createElement('div');
+        errorDiv.style.marginTop = '20px';
+        errorDiv.style.padding = '20px';
+        errorDiv.style.background = '#fff3cd';
+        errorDiv.style.borderRadius = '10px';
+        errorDiv.style.borderLeft = '5px solid #ffc107';
+        
+        let errorHTML = '<h4 style="color: #856404; margin-bottom: 10px;">⚠️ Issues Found:</h4><ul>';
+        
+        result.errors.forEach(error => {
+            errorHTML += `<li style="color: #856404;">${error}</li>`;
+        });
+        
+        errorHTML += '</ul>';
+        errorDiv.innerHTML = errorHTML;
+        container.appendChild(errorDiv);
+    }
+    
+    // Show final score
+    if (result.status === 'completed') {
+        document.getElementById('scoreValue').textContent = result.final_score;
+        document.getElementById('finalScore').classList.add('show');
+
+        // Construct report filename from team_id + timestamp (always available)
+        const reportFilename = result.report_filename || 
+                               (result.team_id + '_' + result.timestamp + '_report.html');
+        currentReportFilename = reportFilename;
+        document.getElementById('viewReportLink').href = '/report/' + reportFilename;
+        document.getElementById('reportActions').style.display = 'flex';
+    }
+}
+
+        function downloadReport() {
+            if (!currentReportFilename) return;
+            // Open report in new tab and trigger print dialog (Save as PDF)
+            const win = window.open('/report/' + currentReportFilename, '_blank');
+            if (win) {
+                win.addEventListener('load', () => {
+                    setTimeout(() => win.print(), 500);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

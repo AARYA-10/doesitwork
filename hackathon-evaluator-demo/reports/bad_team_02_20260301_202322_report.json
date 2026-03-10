@@ -1,0 +1,76 @@
+{
+  "team_id": "bad_team_02",
+  "timestamp": "20260301_202322",
+  "evaluation_id": "EVAL_20260301_202322",
+  "steps": [
+    {
+      "name": "Extracting zip file",
+      "status": "completed",
+      "message": "Extracted successfully"
+    },
+    {
+      "name": "Checking for docker-compose.yaml",
+      "status": "completed",
+      "message": "docker-compose.yaml found"
+    },
+    {
+      "name": "Checking for Karate test files",
+      "status": "completed",
+      "message": "Found 1 Karate test file(s)"
+    },
+    {
+      "name": "Starting Docker containers",
+      "status": "completed",
+      "message": "Docker containers started successfully"
+    },
+    {
+      "name": "Waiting for containers to be ready",
+      "status": "completed",
+      "message": "Containers initialized"
+    },
+    {
+      "name": "Running API tests",
+      "status": "completed",
+      "message": "Tests: 2/4 passed"
+    },
+    {
+      "name": "Cleaning up",
+      "status": "completed",
+      "message": "Docker containers stopped and removed"
+    }
+  ],
+  "final_score": 75.0,
+  "status": "completed",
+  "errors": [],
+  "warnings": [
+    "2 test(s) failed"
+  ],
+  "karate_files_found": [
+    "api-test.feature"
+  ],
+  "test_results": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "test_details": [
+      {
+        "name": "Health endpoint",
+        "status": "failed"
+      },
+      {
+        "name": "Returns valid JSON",
+        "status": "failed"
+      },
+      {
+        "name": "API endpoint /add accessible",
+        "status": "passed"
+      },
+      {
+        "name": "Response time < 2s",
+        "status": "passed"
+      }
+    ],
+    "method": "Direct API Testing"
+  },
+  "execution_time": "19.10s"
+}
